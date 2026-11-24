@@ -1,0 +1,1 @@
+/usr/bin/c++ -O1 -g -fsanitize=thread -fno-omit-frame-pointer -g -fsanitize=thread CMakeFiles/thread.dir/src/thread_demo.cpp.o -o thread 
