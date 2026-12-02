@@ -1,9 +1,17 @@
 # --- C++ / CMake 编译产物 ---
 build/
+build-debug/
+build-perf/
+build-tsan/
+build-asan/
 
 # 巨大的数据
 data/
-
+core
+core.*
+perf.data*
+perf.script
+perf.folded
 
 
 
