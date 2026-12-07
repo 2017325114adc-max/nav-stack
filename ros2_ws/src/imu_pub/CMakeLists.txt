@@ -7,16 +7,22 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
 find_package(Eigen3 REQUIRED)
+
 add_executable(imu_replay src/imu_replay.cpp)
 add_executable(imu_check src/imu_check.cpp)
+
 target_include_directories(imu_replay PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../../include")
+
 ament_target_dependencies(imu_replay rclcpp sensor_msgs)
 ament_target_dependencies(imu_check rclcpp sensor_msgs)
+
 target_link_libraries(imu_replay Eigen3::Eigen)
+
 install(TARGETS imu_replay DESTINATION lib/${PROJECT_NAME})
 install(TARGETS imu_check DESTINATION lib/${PROJECT_NAME})
 
