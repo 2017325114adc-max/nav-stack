@@ -29,6 +29,8 @@ public:
         std::cout << std::fixed << std::setprecision(6);
         std::cout << "\n========== ROS 2 IMU REPORT ==========\n";
         std::cout << "Received: " << received_ << '\n';
+        std::cout << "Non-increasing timestamps: "
+                  << non_increasing_dt_count_ << '\n';
 
         if (received_ == 0) {
             return;
@@ -61,6 +63,8 @@ private:
             if (dt_ns > 0) {
                 dt_sum_seconds_ += static_cast<double>(dt_ns) * 1e-9;
                 ++positive_dt_count_;
+            }else{
+                ++non_increasing_dt_count_;
             }
         }
 
@@ -77,6 +81,7 @@ private:
     std::int64_t previous_stamp_ns_ = 0;
     double dt_sum_seconds_ = 0.0;
     std::size_t positive_dt_count_ = 0;
+    std::size_t non_increasing_dt_count_ = 0;
 };
 
 int main(int argc, char** argv)

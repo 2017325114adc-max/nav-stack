@@ -26,6 +26,8 @@ target_link_libraries(imu_replay Eigen3::Eigen)
 install(TARGETS imu_replay DESTINATION lib/${PROJECT_NAME})
 install(TARGETS imu_check DESTINATION lib/${PROJECT_NAME})
 
+install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
