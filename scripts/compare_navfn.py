@@ -35,7 +35,7 @@ with open(f"{mode}_path.csv", "w", newline="") as file:
     writer.writerow(["x_m", "y_m"])
     writer.writerows(points)
 
-planning_ms = plan.planning_time.sec * 1000 + plan.planning_time.nanosec / 1e6
+planning_ns = plan.planning_time.sec * 1e9 + plan.planning_time.nanosec
 started = perf_counter()
 if not nav.followPath(plan.path):
     raise SystemExit("控制器拒绝路径，未到达")
@@ -44,6 +44,6 @@ while not nav.isTaskComplete():
 
 arrived = nav.getResult() == TaskResult.SUCCEEDED
 arrival_s = f"{perf_counter() - started:.2f}" if arrived else "-"
-print(f"| {mode} | {length:.3f} | {planning_ms:.3f} | {'是' if arrived else '否'} | {arrival_s} |")
+print(f"| {mode} | {length:.3f} | {planning_ns:.3f} | {'是' if arrived else '否'} | {arrival_s} |")
 nav.destroy_node()
 rclpy.shutdown()
